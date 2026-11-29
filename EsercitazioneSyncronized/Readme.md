@@ -34,4 +34,10 @@ Il progetto è situato nel package `tpsit.syncronized.contoCorrente` ed è compo
   * [Condivisione delle risorse tra thread - Hoepli](https://drive.google.com/file/d/1dK-NLF2ibNfgkThPbAeLFbMQI5nz8SEd/view)
   * [La gestione dell'IO di MC](https://docs.google.com/presentation/d/1Bei6c-_Sfm8CGzGrmTwrJM92d4twK1N3GqoWyllPVnQ/edit?slide=id.h60c1f24cc2f6ddfa_0_156#slide=id.h60c1f24cc2f6ddfa_0_156)
   * [La gestione delle eccezioni di MC](https://docs.google.com/presentation/u/1/d/1rjpZaWoUADPZd4KNtpbUztUiLU2FY-mjXQ4He4V7qM4/edit?usp=sharing)
-* 
+
+---
+
+## Documentazione esterna al corso
+
+* [Generazione numeri casuali in Java - FreeCodeCamp](https://www.freecodecamp.org/italian/news/generatore-di-numeri-casuali-in-java-come-generare-interi-con-math-random/)
+* [Gestione delle date (`LocalDate`) - Oracle Official Java Documentation](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDate.html#now--)
