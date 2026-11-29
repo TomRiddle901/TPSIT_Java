@@ -23,3 +23,15 @@ Il progetto è situato nel package `tpsit.syncronized.contoCorrente` ed è compo
 * **[`Correntista.java`](src/main/java/tpsit/syncronized/contoCorrente/Correntista.java) (Thread / Runnable):** Implementa l'interfaccia `Runnable` e simula un utente che esegue una sequenza di 5 operazioni casuali sul conto corrente condiviso
 * **[`Main.java`](/src/main/java/tpsit/syncronized/contoCorrente/Main.java):** Punto di ingresso del programma, instanzia un oggetto unico `ContoCorrente`con saldoiniziale a €2000, crea 2 oggetti `Correntsta` associati allo stesso conto corrente e avvia i rispettivi `Thread`
 
+---
+
+## Riferimenti al corso
+
+* **Materia:** TPSIT - UdA n.2: *Tecniche e tecnologie per la programmazione OOP: la gestione della comunicazione*
+* **Concetti applicati:**
+  * [Mutua esclusione in Java di MC](https://docs.google.com/document/d/1YjqIZrsJbeBopr_KD0Yu5RdrSf1bjRYdCEHYQuPKzXQ/edit?tab=t.0#heading=h.h9sulx80tfep)
+  * [Comunicazione tra processi e thread - sincronizzazione - Hoepli](https://drive.google.com/file/d/1J46L2Sl58L3duq9jmapV7Yfv7gnU6xC2/view)
+  * [Condivisione delle risorse tra thread - Hoepli](https://drive.google.com/file/d/1dK-NLF2ibNfgkThPbAeLFbMQI5nz8SEd/view)
+  * [La gestione dell'IO di MC](https://docs.google.com/presentation/d/1Bei6c-_Sfm8CGzGrmTwrJM92d4twK1N3GqoWyllPVnQ/edit?slide=id.h60c1f24cc2f6ddfa_0_156#slide=id.h60c1f24cc2f6ddfa_0_156)
+  * [La gestione delle eccezioni di MC](https://docs.google.com/presentation/u/1/d/1rjpZaWoUADPZd4KNtpbUztUiLU2FY-mjXQ4He4V7qM4/edit?usp=sharing)
+* 
