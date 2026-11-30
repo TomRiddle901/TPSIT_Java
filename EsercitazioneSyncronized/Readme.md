@@ -38,6 +38,15 @@ Ogni correntista esegue 5 operazioni casuali.
 
 Grazie ai monitor, ogni transazione viene completata interamente prima che un altro thread possa leggere o modificare il saldo, e al termine le operazioni effettuate salvate nell'`ArrayList` vengono salvate all'interno dei rispettivi files `Operazioni per il conto <numeroConto>.txt`
 
+### Immagini dell'esecuzione
+
+* **Esecuzione su console:**
+[Esecuzione delle operazioni](/images/ProgrammaInEsecuzione1.png)
+[Esecuzione delle operazioni](/images/ProgrammaInEsecuzione2.png)
+* **FIles generati:**
+[Files Generati](/images/FilesGenerati.png)
+
+---
 
 ## Riferimenti al corso
 
