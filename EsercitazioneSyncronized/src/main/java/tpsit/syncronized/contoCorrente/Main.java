@@ -21,8 +21,12 @@ public class Main {
         Correntista correntista4 = new Correntista("Correntista", "Prova", contoCorrente2);
         Correntista correntista5 = new Correntista("Secondo", "Conto", contoCorrente2);
 
+        // Thread dei correntisti
         Thread corr1 = new Thread(correntista1);
         Thread corr2 = new Thread(correntista2);
+        Thread corr3 = new Thread(correntista3);
+        Thread corr4 = new Thread(correntista4);
+        Thread corr5 = new Thread(correntista5);
 
         corr1.start();
         corr2.start();
