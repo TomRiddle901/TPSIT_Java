@@ -41,10 +41,10 @@ Grazie ai monitor, ogni transazione viene completata interamente prima che un al
 ### Immagini dell'esecuzione
 
 * **Esecuzione su console:**
-[Esecuzione delle operazioni](/images/ProgrammaInEsecuzione1.png)
-[Esecuzione delle operazioni](/images/ProgrammaInEsecuzione2.png)
+![Esecuzione delle operazioni](/images/ProgrammaInEsecuzione1.png)
+![Esecuzione delle operazioni](/images/ProgrammaInEsecuzione2.png)
 * **FIles generati:**
-[Files Generati](/images/FilesGenerati.png)
+![Files Generati](/images/FilesGenerati.png)
 
 ---
 
@@ -64,3 +64,5 @@ Grazie ai monitor, ogni transazione viene completata interamente prima che un al
 
 * [Generazione numeri casuali in Java - FreeCodeCamp](https://www.freecodecamp.org/italian/news/generatore-di-numeri-casuali-in-java-come-generare-interi-con-math-random/)
 * [Gestione delle date (`LocalDate`) - Oracle Official Java Documentation](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDate.html#now--)
+* [Aggiungere delle nuove righe di testo su un file già esistente - StackOverflow](https://stackoverflow.com/questions/4614227/how-to-add-a-new-line-of-text-to-an-existing-file-in-java)
+* [Come aggiungere le immagini su un file Readme.md - GitHub](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#images)
