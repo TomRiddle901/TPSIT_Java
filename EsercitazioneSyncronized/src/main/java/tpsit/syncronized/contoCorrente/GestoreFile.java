@@ -1,5 +1,8 @@
 package tpsit.syncronized.contoCorrente;
 
+import java.io.BufferedWriter;
+import java.io.File;
+
 /**
  * Classe per salvare i movimenti effettuati dai correntisti
  * @author TomRiddle901
@@ -17,6 +20,9 @@ public class GestoreFile {
     }
 
     public synchronized void salvaMovimenti(){
+        BufferedWriter bufferedWriter = null;
+        String nomeFile = "Operazioni per il conto " + contoCorrente.getNumeroConto();
 
+        File file = new File("/EsercitazioneSyncronized/" + nomeFile);
     }
 }
