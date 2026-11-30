@@ -4,7 +4,7 @@ package tpsit.syncronized.contoCorrente;
  * Classe di avvio del progetto <br>
  * @see <a href="/Giocanumeri/Readme.md">Readme.md</a> per la documentazione del progetto
  * @author TomRiddle901
- * @version 2.0.1
+ * @version 2.0.2
  */
 public class Main {
     static void main(){
@@ -28,7 +28,11 @@ public class Main {
         Thread corr4 = new Thread(correntista4);
         Thread corr5 = new Thread(correntista5);
 
+        // Avvia i thread dei correntisti
         corr1.start();
         corr2.start();
+        corr3.start();
+        corr4.start();
+        corr5.start();
     }
 }
