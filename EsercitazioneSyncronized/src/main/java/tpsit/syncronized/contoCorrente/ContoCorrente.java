@@ -4,16 +4,28 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.time.LocalDate;
 
+/**
+ * Classe del ContoCorrente condiviso
+ * @author TomRiddle901
+ * @version 1.0.1
+ */
 public class ContoCorrente {
     private double saldo;
     private String[] operazioni = {"preleva", "deposita", "controlla"};
     ArrayList<String> movimenti = new ArrayList<>();
     LocalDate dataAttuale = LocalDate.now();
 
+    /**
+     * Costruttore del ContoCorrente condiviso
+     * @param saldo Saldo del conto corrente
+     */
     public ContoCorrente(double saldo){
         this.saldo = saldo;
     }
 
+    /**
+     * Esegue un operazione random
+     */
     public synchronized void operazioneRandom(){
         Random numeroRandom = new Random();
         Random importoOperazioneRandom = new Random();
@@ -37,6 +49,10 @@ public class ContoCorrente {
         }
     }
 
+    /**
+     * Preleva un importo dal saldo
+     * @param importo Importo da prelevare dal saldo
+     */
     public synchronized void preleva(double importo){
         if (saldo <= 0 || importo < 0){
             System.out.println("Impossibile prelevare.");
@@ -50,6 +66,10 @@ public class ContoCorrente {
         }
     }
 
+    /**
+     * Deposita l'importo desiderato nel saldo
+     * @param importo Importo da versare
+     */
     public synchronized void deposita(double importo) {
         if (importo < 0){
             System.err.println("Importo inserito non corretto.");
@@ -63,6 +83,9 @@ public class ContoCorrente {
         }
     }
 
+    /**
+     * Controlla il saldo corrente
+     */
     public synchronized void controlla(){
         System.out.println("Movimenti effettuati:");
         for (int i = 0; i < movimenti.size(); i++){
