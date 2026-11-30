@@ -105,11 +105,18 @@ public class ContoCorrente {
 
     /**
      * Stampa i movimenti effettuati
+     * @return String Elenco dei movimenti
      */
-    public synchronized void visualizzaMovimenti(){
-        System.out.println("Movimenti effettuati:");
+    public synchronized String getMovimenti(){
+        String movimentiEffettuati = null;
         for (int i = 0; i < movimenti.size(); i++){
-            System.out.println(movimenti.get(i));
+            movimentiEffettuati += movimenti.get(i) + "\n";
+        }
+
+        if (movimentiEffettuati == null){
+            return "Nessun movimento effettuato o errore nella lettura dell'ArrayList";
+        }else{
+            return movimentiEffettuati;
         }
     }
 }
