@@ -2,6 +2,8 @@ package tpsit.syncronized.contoCorrente;
 
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 /**
  * Classe per salvare i movimenti effettuati dai correntisti
@@ -24,5 +26,12 @@ public class GestoreFile {
         String nomeFile = "Operazioni per il conto " + contoCorrente.getNumeroConto();
 
         File file = new File("/EsercitazioneSyncronized/" + nomeFile);
+
+        try{
+            bufferedWriter = new BufferedWriter(new FileWriter(file));
+        }catch (IOException ioException){
+            System.err.println("Errore di comunicazione della RAM con il disco");
+            ioException.printStackTrace();
+        }
     }
 }
