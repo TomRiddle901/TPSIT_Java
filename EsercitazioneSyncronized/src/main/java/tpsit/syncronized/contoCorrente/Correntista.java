@@ -33,6 +33,6 @@ public class Correntista implements Runnable{
             contoCorrente.operazioneRandom(nome + " " + cognome);
         }
 
-        contoCorrente.visualizzaMovimenti();
+        System.out.println(contoCorrente.getMovimenti());
     }
 }
