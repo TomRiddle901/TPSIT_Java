@@ -6,6 +6,11 @@ import java.time.LocalDate;
 
 /**
  * Classe del ContoCorrente condiviso
+ * @see #operazioneRandom(String) operazioneRandom() per il funzionamento delle operazioni random
+ * @see #controllaSaldo() controllaSaldo per il funzionamento del controllo del saldo
+ * @see #preleva(double, String) preleva() per vedere come si preleva
+ * @see #deposita deposita() per vedere come si deposita
+ * @see #getMovimenti() getMovimenti() per vedere i movimenti
  * @author TomRiddle901
  * @version 1.0.3
  */
@@ -104,7 +109,7 @@ public class ContoCorrente {
     }
 
     /**
-     * Stampa i movimenti effettuati
+     * Restituisce i movimenti efettuati come lista
      * @return String Elenco dei movimenti
      */
     public synchronized String getMovimenti(){

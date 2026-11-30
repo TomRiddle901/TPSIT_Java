@@ -7,8 +7,9 @@ import java.io.IOException;
 
 /**
  * Classe per salvare i movimenti effettuati dai correntisti
+ * @see #salvaMovimenti(ContoCorrente) salvaMovimenti() per vedere come si salvano i movimenti
  * @author TomRiddle901
- * @version 0.3.0
+ * @version 0.3.1
  */
 public class GestoreFile {
 
@@ -18,7 +19,8 @@ public class GestoreFile {
     public GestoreFile(){}
 
     /**
-     * Salva i movimenti su un file di nome <code>Operazioni per il conto + numeroConto + .txt</code>
+     * Salva i movimenti su un file <br>
+     * Nome del file: <code>Operazioni per il conto + numeroConto + .txt</code>
      * @param contoCorrente Puntatore alla classe ContoCorrente data dal Correntista
      * @see Correntista Correntista per info sul correntista
      */

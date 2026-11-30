@@ -3,7 +3,7 @@ package tpsit.syncronized.contoCorrente;
 /**
  * Classe del correntista
  * @author TomRiddle901
- * @version 1.0.2
+ * @version 1.0.3
  */
 public class Correntista implements Runnable{
     private String nome;
