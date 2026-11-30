@@ -51,7 +51,7 @@ public class ContoCorrente {
                 deposita(importoRandomSemplificato);
                 break;
             case "controlla":
-                controlla();
+                controllaSaldo();
                 break;
             default:
                 System.err.println("Errore: Operazione non valida");
@@ -96,12 +96,17 @@ public class ContoCorrente {
     /**
      * Controlla il saldo corrente
      */
-    public synchronized void controlla(){
+    public synchronized void controllaSaldo(){
+        System.out.println("Saldo attuale: €" + saldo);
+    }
+
+    /**
+     * Stampa i movimenti effettuati
+     */
+    public synchronized void visualizzaMovimenti(){
         System.out.println("Movimenti effettuati:");
         for (int i = 0; i < movimenti.size(); i++){
             System.out.println(movimenti.get(i));
         }
-
-        System.out.println("Saldo attuale: €" + saldo);
     }
 }
