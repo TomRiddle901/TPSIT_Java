@@ -29,6 +29,8 @@ public class GestoreFile {
 
         try{
             bufferedWriter = new BufferedWriter(new FileWriter(file));
+
+            bufferedWriter.write(contoCorrente.getMovimenti());
         }catch (IOException ioException){
             System.err.println("Errore di comunicazione della RAM con il disco");
             ioException.printStackTrace();
