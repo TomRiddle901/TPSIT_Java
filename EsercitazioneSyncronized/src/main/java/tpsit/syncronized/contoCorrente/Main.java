@@ -9,8 +9,8 @@ package tpsit.syncronized.contoCorrente;
 public class Main {
     static void main(){
         // Oggetti conto corrente
-        ContoCorrente contoCorrente1 = new ContoCorrente(2000);
-        ContoCorrente contoCorrente2 = new ContoCorrente(2000);
+        ContoCorrente contoCorrente1 = new ContoCorrente(2000, 1);
+        ContoCorrente contoCorrente2 = new ContoCorrente(2000, 2);
 
         // Correntisti collegati al conto corrente 1
         Correntista correntista1 = new Correntista("Mario", "Rossi", contoCorrente1);
