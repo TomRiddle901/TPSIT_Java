@@ -98,8 +98,3 @@ Saldo attuale: €1006.3899999999999
 
 * [Generazione numeri casuali in Java - FreeCodeCamp](https://www.freecodecamp.org/italian/news/generatore-di-numeri-casuali-in-java-come-generare-interi-con-math-random/)
 * [Gestione delle date (`LocalDate`) - Oracle Official Java Documentation](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDate.html#now--)
-
----
-
-## ToDo
-- Classe Monitor per il salvataggio su file dello storico dei movimenti in un file al momento della richiesta stampaMovimenti();
