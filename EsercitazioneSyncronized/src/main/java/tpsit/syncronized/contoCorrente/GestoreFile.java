@@ -17,9 +17,14 @@ public class GestoreFile {
      */
     public GestoreFile(){}
 
+    /**
+     * Salva i movimenti su un file di nome <code>Operazioni per il conto + numeroConto + .txt</code>
+     * @param contoCorrente Puntatore alla classe ContoCorrente data dal Correntista
+     * @see Correntista Correntista per info sul correntista
+     */
     public synchronized void salvaMovimenti(ContoCorrente contoCorrente){
         BufferedWriter bufferedWriter = null;
-        String nomeFile = "Operazioni per il conto " + contoCorrente.getNumeroConto();
+        String nomeFile = "Operazioni per il conto " + contoCorrente.getNumeroConto() + ".txt";
 
         File file = new File("/EsercitazioneSyncronized/" + nomeFile);
 
