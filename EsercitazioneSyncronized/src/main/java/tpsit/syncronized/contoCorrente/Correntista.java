@@ -26,7 +26,9 @@ public class Correntista implements Runnable{
     }
 
     /**
-     * Metodo richiamato per eseguire la classe
+     * Metodo richiamato per eseguire la classe e stampa i movimenti salvandoli su un file di stesto
+     * @see ContoCorrente ContoCorrente per vedere le operazioni random
+     * @see GestoreFile GestoreFile per vedere il salvataggio dei movimenti
      */
     @Override
     public void run() {
