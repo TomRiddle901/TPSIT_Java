@@ -7,9 +7,10 @@ import java.time.LocalDate;
 /**
  * Classe del ContoCorrente condiviso
  * @author TomRiddle901
- * @version 1.0.1
+ * @version 1.0.2
  */
 public class ContoCorrente {
+    private long numeroConto;
     private double saldo;
     private String[] operazioni = {"preleva", "deposita", "controlla"};
     ArrayList<String> movimenti = new ArrayList<>();
@@ -19,8 +20,9 @@ public class ContoCorrente {
      * Costruttore del ContoCorrente condiviso
      * @param saldo Saldo del conto corrente
      */
-    public ContoCorrente(double saldo){
+    public ContoCorrente(double saldo, long numeroConto){
         this.saldo = saldo;
+        this.numeroConto = numeroConto;
     }
 
     /**
