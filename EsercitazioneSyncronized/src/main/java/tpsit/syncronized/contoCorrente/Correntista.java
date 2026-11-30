@@ -37,7 +37,7 @@ public class Correntista implements Runnable{
         }
 
         // Salvataggio dei movimenti su file
-        gestoreFile.salvaMovimenti();
+        gestoreFile.salvaMovimenti(contoCorrente);
 
         // Stampa dei movimenti effettuati
         System.out.println(contoCorrente.getMovimenti());

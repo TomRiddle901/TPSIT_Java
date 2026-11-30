@@ -14,7 +14,6 @@ public class GestoreFile {
 
     /**
      * Costruttore della classe per salvare i movimenti
-     * @param contoCorrente Puntatore al conto corrente
      */
     public GestoreFile(){}
 
