@@ -9,7 +9,7 @@ import java.io.IOException;
  * Classe per salvare i movimenti effettuati dai correntisti
  * @see #salvaMovimenti(ContoCorrente) salvaMovimenti() per vedere come si salvano i movimenti
  * @author TomRiddle901
- * @version 0.3.5
+ * @version 0.3.6
  */
 public class GestoreFile {
 
@@ -25,7 +25,7 @@ public class GestoreFile {
      * @see Correntista Correntista per info sul correntista
      */
     public synchronized void salvaMovimenti(ContoCorrente contoCorrente){
-        BufferedWriter bufferedWriter = null;
+        BufferedWriter bufferedWriter;
         String nomeFile = "Operazioni per il conto " + contoCorrente.getNumeroConto() + ".txt";
 
         File file = new File("EsercitazioneSyncronized/" + nomeFile);
