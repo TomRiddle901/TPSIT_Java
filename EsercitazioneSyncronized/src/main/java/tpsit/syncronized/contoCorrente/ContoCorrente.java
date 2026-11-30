@@ -19,10 +19,18 @@ public class ContoCorrente {
     /**
      * Costruttore del ContoCorrente condiviso
      * @param saldo Saldo del conto corrente
+     * @param numeroConto Numero del conto corrente
      */
     public ContoCorrente(double saldo, int numeroConto){
         this.saldo = saldo;
         this.numeroConto = numeroConto;
+    }
+
+    /**
+     * Getter per il numero del conto corrente
+     */
+    public int getNumeroConto(){
+        return numeroConto;
     }
 
     /**
