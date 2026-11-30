@@ -32,5 +32,7 @@ public class Correntista implements Runnable{
         for (int i = 0; i < 5; i++) {
             contoCorrente.operazioneRandom();
         }
+
+        contoCorrente.visualizzaMovimenti();
     }
 }
