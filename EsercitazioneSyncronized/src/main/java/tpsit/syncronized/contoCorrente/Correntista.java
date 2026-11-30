@@ -30,7 +30,7 @@ public class Correntista implements Runnable{
         System.out.println("Correntista " + nome + " " + cognome);
         System.out.println("Esecuzione di 5 operazioni random...");
         for (int i = 0; i < 5; i++) {
-            contoCorrente.operazioneRandom();
+            contoCorrente.operazioneRandom(nome + " " + cognome);
         }
 
         contoCorrente.visualizzaMovimenti();
