@@ -7,7 +7,7 @@ import java.time.LocalDate;
 /**
  * Classe del ContoCorrente condiviso
  * @author TomRiddle901
- * @version 1.0.2
+ * @version 1.0.3
  */
 public class ContoCorrente {
     private int numeroConto;
@@ -35,8 +35,9 @@ public class ContoCorrente {
 
     /**
      * Esegue un operazione random
+     * @param nomeCorrentista Nome del correntista che effettua le operazioni random
      */
-    public synchronized void operazioneRandom(){
+    public synchronized void operazioneRandom(String nomeCorrentista){
         Random numeroRandom = new Random();
         Random importoOperazioneRandom = new Random();
         int indiceCasuale = numeroRandom.nextInt(operazioni.length);
@@ -45,10 +46,10 @@ public class ContoCorrente {
 
         switch (operazioni[indiceCasuale]){
             case "preleva":
-                preleva(importoRandomSemplificato);
+                preleva(importoRandomSemplificato, nomeCorrentista);
                 break;
             case "deposita":
-                deposita(importoRandomSemplificato);
+                deposita(importoRandomSemplificato, nomeCorrentista);
                 break;
             case "controlla":
                 controllaSaldo();
@@ -62,14 +63,15 @@ public class ContoCorrente {
     /**
      * Preleva un importo dal saldo
      * @param importo Importo da prelevare dal saldo
+     * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
-    public synchronized void preleva(double importo){
+    public synchronized void preleva(double importo, String nomeCorrentista){
         if (saldo <= 0 || importo < 0){
             System.out.println("Impossibile prelevare.");
             System.out.println("Il tuo saldo attuale è: €" + saldo);
         }else {
             saldo -= importo;
-            movimenti.add(dataAttuale + " Prelievo: €" + importo);
+            movimenti.add(dataAttuale + " " + nomeCorrentista + " Prelievo: €" + importo);
             System.out.println("Operazione effettuata con successo.");
             System.out.println("Importo prelevato: €" + importo);
             System.out.println("Saldo attuale: €" + saldo);
@@ -79,14 +81,15 @@ public class ContoCorrente {
     /**
      * Deposita l'importo desiderato nel saldo
      * @param importo Importo da versare
+     * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
-    public synchronized void deposita(double importo) {
+    public synchronized void deposita(double importo, String nomeCorrentista) {
         if (importo < 0){
             System.err.println("Importo inserito non corretto.");
             System.out.println("L'importo deve essere >0");
         }else{
             saldo += importo;
-            movimenti.add(dataAttuale + " Deposito: €" + importo);
+            movimenti.add(dataAttuale + " " + nomeCorrentista + " Deposito: €" + importo);
             System.out.println("Operazione effettuata con successo.");
             System.out.println("Importo depositato: €" + importo);
             System.out.println("Saldo attuale: €" + saldo);
