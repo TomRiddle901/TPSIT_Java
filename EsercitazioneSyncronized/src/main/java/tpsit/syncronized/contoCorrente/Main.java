@@ -4,7 +4,7 @@ package tpsit.syncronized.contoCorrente;
  * Classe di avvio del progetto <br>
  * @see <a href="/Giocanumeri/Readme.md">Readme.md</a> per la documentazione del progetto
  * @author TomRiddle901
- * @version 2.0.3
+ * @version 2.0.4
  */
 public class Main {
     static void main(){

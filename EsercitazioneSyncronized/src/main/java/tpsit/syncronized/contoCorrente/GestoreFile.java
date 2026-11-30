@@ -9,7 +9,7 @@ import java.io.IOException;
  * Classe per salvare i movimenti effettuati dai correntisti
  * @see #salvaMovimenti(ContoCorrente) salvaMovimenti() per vedere come si salvano i movimenti
  * @author TomRiddle901
- * @version 0.3.1
+ * @version 0.3.2
  */
 public class GestoreFile {
 
@@ -34,19 +34,10 @@ public class GestoreFile {
             bufferedWriter = new BufferedWriter(new FileWriter(file));
 
             bufferedWriter.write(contoCorrente.getMovimenti());
+            bufferedWriter.flush();
         }catch (IOException ioException){
             System.err.println("Errore di comunicazione della RAM con il disco");
             ioException.printStackTrace();
-        }finally {
-            try{
-                bufferedWriter.close();
-            }catch (IOException ioException){
-                System.err.println("Errore nella chiusura del BufferedWriter");
-                ioException.printStackTrace();
-            }catch (NullPointerException nullPointerEx){
-                System.err.println("Errore: il bufferedWriter non è stato inizializzato o è null");
-                nullPointerEx.printStackTrace();
-            }
         }
     }
 }
