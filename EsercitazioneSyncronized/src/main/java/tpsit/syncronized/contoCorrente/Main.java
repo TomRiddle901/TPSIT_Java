@@ -17,13 +17,13 @@ public class Main {
         GestoreFile gestoreFile2 = new GestoreFile(contoCorrente2);
 
         // Correntisti collegati al conto corrente 1
-        Correntista correntista1 = new Correntista("Mario", "Rossi", contoCorrente1);
-        Correntista correntista2 = new Correntista("Rossi", "Mario", contoCorrente1);
-        Correntista correntista3 = new Correntista("Prova", "Correntista", contoCorrente1);
+        Correntista correntista1 = new Correntista("Mario", "Rossi", contoCorrente1, gestoreFile1);
+        Correntista correntista2 = new Correntista("Rossi", "Mario", contoCorrente1, gestoreFile1);
+        Correntista correntista3 = new Correntista("Prova", "Correntista", contoCorrente1, gestoreFile1);
 
         // Correntisti associati al conto corrente 2
-        Correntista correntista4 = new Correntista("Correntista", "Prova", contoCorrente2);
-        Correntista correntista5 = new Correntista("Secondo", "Conto", contoCorrente2);
+        Correntista correntista4 = new Correntista("Correntista", "Prova", contoCorrente2, gestoreFile2);
+        Correntista correntista5 = new Correntista("Secondo", "Conto", contoCorrente2, gestoreFile2);
 
         // Thread dei correntisti
         Thread corr1 = new Thread(correntista1);
