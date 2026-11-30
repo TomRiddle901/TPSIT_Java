@@ -113,12 +113,12 @@ public class ContoCorrente {
      * @return String Elenco dei movimenti
      */
     public synchronized String getMovimenti(){
-        String movimentiEffettuati = null;
+        String movimentiEffettuati = "";
         for (int i = 0; i < movimenti.size(); i++){
             movimentiEffettuati += movimenti.get(i) + "\n";
         }
 
-        if (movimentiEffettuati == null){
+        if (movimentiEffettuati.isEmpty()){
             return "Nessun movimento effettuato o errore nella lettura dell'ArrayList";
         }else{
             return movimentiEffettuati;
