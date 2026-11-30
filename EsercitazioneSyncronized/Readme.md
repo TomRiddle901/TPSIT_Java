@@ -1,7 +1,7 @@
 # Gestione Concorrente di un Conto Corrente (Monitor in Java)
 
 **Package:** `tpsit.syncronized.contoCorrente` <br>
-**Versione:** 2.0.1 <br>
+**Versione:** 2.1.0 <br>
 **Corso:** TPSIT <br>
 **Argomento:** Programmazione concorrente, Thread e sincronizzazione tramite Monitor (`synchronized`)
 
@@ -9,9 +9,11 @@
 
 ## Obiettivo del progetto
 
-L'obiettivo dell'applicazione è verficare l'utilizzo della **classe Monitor** in **`Java`** per gestire l'accesso concorrente a una risorsa condivisa.<br>
-Due `Thread` operano contemporaneamente sullo stesso conto corrente eseguendo operazioni casuali di prelievo, deposito e cotrollo del saldo.<br>
-L'uso della parola `synchronized` sui metodi della classe `ContoCorrente` garantisce la **mutua esclusione**, evitando *race condition* e incongruenze nel saldo finale. 
+L'obiettivo dell'applicazione è verificare l'utilizzo della classe Monitor in `Java` per gestire l'accesso concorrente a risorse condivise, garantendo la mutua esclusione senza ricorrere ai semafori.
+
+Il programma gestisce due conti correnti cointestati su cui operano contemporaneamente 5 `Thread` (3 correntisti sul primo conto e 2 sul secondo), eseguendo operazioni casuali di prelievo, deposito e controllo del saldo, oltre al salvataggio dello storico dei movimenti su file.
+
+L'uso della parola chiave `synchronized` sui metodi delle classi `ContoCorrente` e `GestoreFile` garantisce la mutua esclusione, evitando race condition, incongruenze nei saldi finali e conflitti durante la scrittura su disco.
 
 ---
 
@@ -28,59 +30,6 @@ Il progetto è situato nel package `tpsit.syncronized.contoCorrente` ed è compo
 ## Esecuzione dell'applicazione
 
 All'avvio del `Main`, i due thread (`Mario Rossi` e `Rossi Mario`) eseguono 5 operazioni casuali ciascuno sul conto condiviso. Grazie al monitor, ogni transazione viene completata interamente prima che l'altro thread possa leggere o modificare il saldo.
-
-### Output di esempio
-
-```text
-Correntista Rossi Mario
-Esecuzione di 5 operazioni random...
-Correntista Mario Rossi
-Esecuzione di 5 operazioni random...
-Operazione effettuata con successo.
-Importo depositato: €174.7
-Saldo attuale: €2174.7
-Movimenti effettuati:
-2026-11-29 Deposito: €174.7
-Saldo attuale: €2174.7
-Operazione effettuata con successo.
-Importo prelevato: €445.5
-Saldo attuale: €1729.1999999999998
-Operazione effettuata con successo.
-Importo prelevato: €358.52
-Saldo attuale: €1370.6799999999998
-Movimenti effettuati:
-2026-11-29 Deposito: €174.7
-2026-11-29 Prelievo: €445.5
-2026-11-29 Prelievo: €358.52
-Saldo attuale: €1370.6799999999998
-Movimenti effettuati:
-2026-11-29 Deposito: €174.7
-2026-11-29 Prelievo: €445.5
-2026-11-29 Prelievo: €358.52
-Saldo attuale: €1370.6799999999998
-Operazione effettuata con successo.
-Importo prelevato: €367.15
-Saldo attuale: €1003.5299999999999
-Operazione effettuata con successo.
-Importo depositato: €2.86
-Saldo attuale: €1006.3899999999999
-Movimenti effettuati:
-2026-11-29 Deposito: €174.7
-2026-11-29 Prelievo: €445.5
-2026-11-29 Prelievo: €358.52
-2026-11-29 Prelievo: €367.15
-2026-11-29 Deposito: €2.86
-Saldo attuale: €1006.3899999999999
-Movimenti effettuati:
-2026-11-29 Deposito: €174.7
-2026-11-29 Prelievo: €445.5
-2026-11-29 Prelievo: €358.52
-2026-11-29 Prelievo: €367.15
-2026-11-29 Deposito: €2.86
-Saldo attuale: €1006.3899999999999
-```
-
----
 
 ## Riferimenti al corso
 
