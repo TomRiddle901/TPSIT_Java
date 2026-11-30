@@ -1,12 +1,11 @@
-/**
- * Documentazione usata:
- * <a href="https://www.freecodecamp.org/italian/news/generatore-di-numeri-casuali-in-java-come-generare-interi-con-math-random/">Random</a>
- * <a href="https://docs.oracle.com/javase/8/docs/api/java/time/LocalDate.html#now--">LocalDate.now()</a>
- * @author TomRiddle901
- * @version 2.0.0
- */
 package tpsit.syncronized.contoCorrente;
 
+/**
+ * Classe di avvio del progetto <br>
+ * @see <a href="/Giocanumeri/Readme.md">Readme.md</a> per la documentazione del progetto
+ * @author TomRiddle901
+ * @version 2.0.1
+ */
 public class Main {
     static void main(){
         ContoCorrente contoCorrente = new ContoCorrente(2000);
