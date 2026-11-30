@@ -31,7 +31,7 @@ public class GestoreFile {
         File file = new File("EsercitazioneSyncronized/" + nomeFile);
 
         try{
-            bufferedWriter = new BufferedWriter(new FileWriter(file));
+            bufferedWriter = new BufferedWriter(new FileWriter(file, true));
 
             bufferedWriter.write(contoCorrente.getMovimenti());
             bufferedWriter.flush();
