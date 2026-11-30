@@ -41,9 +41,13 @@ Grazie ai monitor, ogni transazione viene completata interamente prima che un al
 ### Immagini dell'esecuzione
 
 * **Esecuzione su console:**<br>
+
 ![Esecuzione delle operazioni](images/ProgrammaInEsecuzione1.png)<br>
+
 ![Esecuzione delle operazioni](images/ProgrammaInEsecuzione2.png)
+
 * **FIles generati:**<br>
+
 ![Files Generati](images/FilesGenerati.png)
 
 ---
