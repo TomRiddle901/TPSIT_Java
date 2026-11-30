@@ -34,6 +34,17 @@ public class GestoreFile {
         }catch (IOException ioException){
             System.err.println("Errore di comunicazione della RAM con il disco");
             ioException.printStackTrace();
+        }finally {
+            try{
+                bufferedWriter.close();
+            }catch (IOException ioException){
+                System.err.println("Errore nella chiusura del BufferedWriter");
+                ioException.printStackTrace();
+            }catch (NullPointerException nullPointerEx){
+                System.err.println("Errore nella chiusura del BufferedWriter");
+                System.err.println("L'oggetto potrebbe essere inizializzato a null");
+                nullPointerEx.printStackTrace();
+            }
         }
     }
 }
