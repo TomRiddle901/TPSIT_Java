@@ -30,7 +30,14 @@ Il progetto è situato nel package `tpsit.syncronized.contoCorrente` ed è compo
 
 ## Esecuzione dell'applicazione
 
-All'avvio del `Main`, i due thread (`Mario Rossi` e `Rossi Mario`) eseguono 5 operazioni casuali ciascuno sul conto condiviso. Grazie al monitor, ogni transazione viene completata interamente prima che l'altro thread possa leggere o modificare il saldo.
+All'avvio del `Main`, i cinque thread operano in parallelo sui rispettivi conti cointestati:
+* **ContoCorrente1:** `Mario Rossi`, `Rossi Mario`, e `Prova Correntista`
+* **ContoCorrente2:** `Correntista Prova` e `Secondo Conto`
+
+Ogni correntista esegue 5 operazioni casuali.
+
+Grazie ai monitor, ogni transazione viene completata interamente prima che un altro thread possa leggere o modificare il saldo, e al termine le operazioni effettuate salvate nell'`ArrayList` vengono salvate all'interno dei rispettivi files `Operazioni per il conto <numeroConto>.txt`
+
 
 ## Riferimenti al corso
 
