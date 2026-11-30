@@ -8,20 +8,17 @@ import java.io.IOException;
 /**
  * Classe per salvare i movimenti effettuati dai correntisti
  * @author TomRiddle901
- * @version 0.2.0
+ * @version 0.3.0
  */
 public class GestoreFile {
-    private ContoCorrente contoCorrente;
 
     /**
      * Costruttore della classe per salvare i movimenti
      * @param contoCorrente Puntatore al conto corrente
      */
-    public GestoreFile(ContoCorrente contoCorrente){
-        this.contoCorrente = contoCorrente;
-    }
+    public GestoreFile(){}
 
-    public synchronized void salvaMovimenti(){
+    public synchronized void salvaMovimenti(ContoCorrente contoCorrente){
         BufferedWriter bufferedWriter = null;
         String nomeFile = "Operazioni per il conto " + contoCorrente.getNumeroConto();
 
