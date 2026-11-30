@@ -3,23 +3,26 @@ package tpsit.syncronized.contoCorrente;
 /**
  * Classe del correntista
  * @author TomRiddle901
- * @version 1.0.1
+ * @version 1.0.2
  */
 public class Correntista implements Runnable{
     private String nome;
     private String cognome;
     private ContoCorrente contoCorrente;
+    private GestoreFile gestoreFile;
 
     /**
      * Cotruttore della classe Correntista
      * @param nome Nome del corrensista
      * @param cognome Cognome del correntista
      * @param contoCorrente Puntatore al conto corrente condiviso
+     * @param gestoreFile Puntatore al gestore del file condiviso
      */
-    public Correntista(String nome, String cognome, ContoCorrente contoCorrente){
+    public Correntista(String nome, String cognome, ContoCorrente contoCorrente, GestoreFile gestoreFile){
         this.nome = nome;
         this.cognome = cognome;
         this.contoCorrente = contoCorrente;
+        this.gestoreFile = gestoreFile;
     }
 
     /**
@@ -33,6 +36,7 @@ public class Correntista implements Runnable{
             contoCorrente.operazioneRandom(nome + " " + cognome);
         }
 
+        // Salvataggio dei movimenti su file
         System.out.println(contoCorrente.getMovimenti());
     }
 }
