@@ -19,11 +19,12 @@ L'uso della parola chiave `synchronized` sui metodi delle classi `ContoCorrente`
 
 ## Struttura del progetto
 
-Il progetto è situato nel package `tpsit.syncronized.contoCorrente` ed è composto da 3 classi principali:
+Il progetto è situato nel package `tpsit.syncronized.contoCorrente` ed è composto da 4 classi principali:
 
-* **[`ContoCorrente.java`](/src/main/java/tpsit/syncronized/contoCorrente/ContoCorrente.java) (Classe Monitor):** Rappresenta la risorsa condivisa. Contiene il `saldo`, lo storico dei movimenti e i metodi `synchronized` che regolano l'accesso esclusivo ai dati da parte di un singolo `Thread` alla volta
-* **[`Correntista.java`](src/main/java/tpsit/syncronized/contoCorrente/Correntista.java) (Thread / Runnable):** Implementa l'interfaccia `Runnable` e simula un utente che esegue una sequenza di 5 operazioni casuali sul conto corrente condiviso
-* **[`Main.java`](/src/main/java/tpsit/syncronized/contoCorrente/Main.java):** Punto di ingresso del programma, instanzia un oggetto unico `ContoCorrente`con saldoiniziale a €2000, crea 2 oggetti `Correntsta` associati allo stesso conto corrente e avvia i rispettivi `Thread`
+* **[`ContoCorrente.java`](/src/main/java/tpsit/syncronized/contoCorrente/ContoCorrente.java) (Classe Monitor):** Rappresenta la risorsa condivisa. Contiene il `numeroConto`, il `saldo`, lo storico dei movimenti (`ArrayList<String>`) e i metodi `synchronized` (`operazioneRandom`, `preleva`, `deposita`, `controllaSaldo`, `getMovimenti`) che regolano l'accesso esclusivo ai dati da parte di un singolo Thread alla volta
+* **[`GestoreFile.java`](src/main/java/tpsit/syncronized/contoCorrente/GestoreFile.java)(Classe Monitor I/O):** Gestisce la persistenza dei dati su disco tramite `BufferedWriter` e `FileWriter` in modalità *append*. Il metodo `synchronized salvaMovimenti()` garantisce che la scrittura dello storico sul file dedicato (`Operazioni per il conto <numeroConto>.txt`) avvenga in mutua esclusione
+* **[`Correntista.java`](src/main/java/tpsit/syncronized/contoCorrente/Correntista.java) (Thread / Runnable):** Implementa l'interfaccia `Runnable` e simula un utente che esegue una sequenza di 5 operazioni casuali sul proprio conto corrente condiviso, richiedendo infine il salvataggio e la stampa dei movimenti
+* **[`Main.java`](/src/main/java/tpsit/syncronized/contoCorrente/Main.java):** Punto di ingresso del programma. Istanzia due oggetti `ContoCorrente` (entrambi con saldo iniziale di €2000), crea l'istanza condivisa di `GestoreFile`, associa 3 oggetti `Correntista` al primo conto e 2 al secondo, e avvia i 5 rispettivi `Thread`
 
 ---
 
