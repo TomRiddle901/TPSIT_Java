@@ -8,7 +8,7 @@ import java.io.IOException;
 /**
  * Classe per salvare i movimenti effettuati dai correntisti
  * @author TomRiddle901
- * @version 0.1.0
+ * @version 0.2.0
  */
 public class GestoreFile {
     private ContoCorrente contoCorrente;
@@ -41,8 +41,7 @@ public class GestoreFile {
                 System.err.println("Errore nella chiusura del BufferedWriter");
                 ioException.printStackTrace();
             }catch (NullPointerException nullPointerEx){
-                System.err.println("Errore nella chiusura del BufferedWriter");
-                System.err.println("L'oggetto potrebbe essere inizializzato a null");
+                System.err.println("Errore: il bufferedWriter non è stato inizializzato o è null");
                 nullPointerEx.printStackTrace();
             }
         }
