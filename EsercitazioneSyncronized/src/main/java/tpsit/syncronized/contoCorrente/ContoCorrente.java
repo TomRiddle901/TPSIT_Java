@@ -10,7 +10,7 @@ import java.time.LocalDate;
  * @version 1.0.2
  */
 public class ContoCorrente {
-    private long numeroConto;
+    private int numeroConto;
     private double saldo;
     private String[] operazioni = {"preleva", "deposita", "controlla"};
     ArrayList<String> movimenti = new ArrayList<>();
@@ -20,7 +20,7 @@ public class ContoCorrente {
      * Costruttore del ContoCorrente condiviso
      * @param saldo Saldo del conto corrente
      */
-    public ContoCorrente(double saldo, long numeroConto){
+    public ContoCorrente(double saldo, int numeroConto){
         this.saldo = saldo;
         this.numeroConto = numeroConto;
     }
