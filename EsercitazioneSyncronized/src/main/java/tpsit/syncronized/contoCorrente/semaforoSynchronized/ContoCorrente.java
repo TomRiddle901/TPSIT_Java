@@ -12,7 +12,7 @@ import java.time.LocalDate;
  * @see #deposita deposita() per vedere come si deposita
  * @see #getMovimenti() getMovimenti() per vedere i movimenti
  * @author TomRiddle901
- * @version 1.0.4
+ * @version 1.0.5
  */
 public class ContoCorrente {
     private int numeroConto;
@@ -36,7 +36,7 @@ public class ContoCorrente {
     /**
      * Getter per il numero del conto corrente
      */
-    public int getNumeroConto(){
+    public synchronized int getNumeroConto(){
         return numeroConto;
     }
 
@@ -44,7 +44,7 @@ public class ContoCorrente {
      * Esegue un operazione random
      * @param nomeCorrentista Nome del correntista che effettua le operazioni random
      */
-    public void operazioneRandom(String nomeCorrentista){
+    public synchronized void operazioneRandom(String nomeCorrentista){
         Random numeroRandom = new Random();
         Random importoOperazioneRandom = new Random();
         int indiceCasuale = numeroRandom.nextInt(operazioni.length);
@@ -72,7 +72,7 @@ public class ContoCorrente {
      * @param importo Importo da prelevare dal saldo
      * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
-    public void preleva(double importo, String nomeCorrentista){
+    public synchronized void preleva(double importo, String nomeCorrentista){
         while (!semaforo){
             try{
                 wait();
@@ -104,7 +104,7 @@ public class ContoCorrente {
      * @param importo Importo da versare
      * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
-    public void deposita(double importo, String nomeCorrentista){
+    public synchronized void deposita(double importo, String nomeCorrentista){
         while (!semaforo){
             try{
                 wait();
@@ -134,7 +134,7 @@ public class ContoCorrente {
     /**
      * Controlla il saldo corrente
      */
-    public void controllaSaldo(){
+    public synchronized void controllaSaldo(){
         while (!semaforo){
             try{
                 wait();
@@ -156,7 +156,7 @@ public class ContoCorrente {
      * Restituisce i movimenti efettuati come lista
      * @return String Elenco dei movimenti
      */
-    public String getMovimenti(){
+    public synchronized String getMovimenti(){
         while (!semaforo){
             try{
                 wait();
