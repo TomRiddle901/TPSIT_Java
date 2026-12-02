@@ -12,11 +12,12 @@ import java.time.LocalDate;
  * @see #deposita deposita() per vedere come si deposita
  * @see #getMovimenti() getMovimenti() per vedere i movimenti
  * @author TomRiddle901
- * @version 1.0.3
+ * @version 1.0.4
  */
 public class ContoCorrente {
     private int numeroConto;
     private double saldo;
+    private boolean semaforo;
     private String[] operazioni = {"preleva", "deposita", "controlla"};
     ArrayList<String> movimenti = new ArrayList<>();
     LocalDate dataAttuale = LocalDate.now();
@@ -29,6 +30,7 @@ public class ContoCorrente {
     public ContoCorrente(double saldo, int numeroConto){
         this.saldo = saldo;
         this.numeroConto = numeroConto;
+        this.semaforo = true;
     }
 
     /**
@@ -42,7 +44,7 @@ public class ContoCorrente {
      * Esegue un operazione random
      * @param nomeCorrentista Nome del correntista che effettua le operazioni random
      */
-    public synchronized void operazioneRandom(String nomeCorrentista){
+    public void operazioneRandom(String nomeCorrentista){
         Random numeroRandom = new Random();
         Random importoOperazioneRandom = new Random();
         int indiceCasuale = numeroRandom.nextInt(operazioni.length);
@@ -70,7 +72,7 @@ public class ContoCorrente {
      * @param importo Importo da prelevare dal saldo
      * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
-    public synchronized void preleva(double importo, String nomeCorrentista){
+    public void preleva(double importo, String nomeCorrentista){
         if (saldo <= 0 || importo < 0){
             System.out.println("Impossibile prelevare.");
             System.out.println("Il tuo saldo attuale è: €" + saldo);
@@ -88,7 +90,7 @@ public class ContoCorrente {
      * @param importo Importo da versare
      * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
-    public synchronized void deposita(double importo, String nomeCorrentista) {
+    public void deposita(double importo, String nomeCorrentista) {
         if (importo < 0){
             System.err.println("Importo inserito non corretto.");
             System.out.println("L'importo deve essere >0");
@@ -104,7 +106,7 @@ public class ContoCorrente {
     /**
      * Controlla il saldo corrente
      */
-    public synchronized void controllaSaldo(){
+    public void controllaSaldo(){
         System.out.println("Saldo attuale: €" + saldo);
     }
 
@@ -112,7 +114,7 @@ public class ContoCorrente {
      * Restituisce i movimenti efettuati come lista
      * @return String Elenco dei movimenti
      */
-    public synchronized String getMovimenti(){
+    public String getMovimenti(){
         String movimentiEffettuati = "";
         for (int i = 0; i < movimenti.size(); i++){
             movimentiEffettuati += movimenti.get(i) + "\n";
