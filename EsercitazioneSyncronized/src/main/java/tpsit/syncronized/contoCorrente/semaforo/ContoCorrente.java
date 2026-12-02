@@ -17,7 +17,7 @@ import java.time.LocalDate;
 public class ContoCorrente {
     private int numeroConto;
     private double saldo;
-    private boolean semaforo;
+    private boolean semaforo; // true se la risorsa condivisa è libera, false se è occupata
     private String[] operazioni = {"preleva", "deposita", "controlla"};
     ArrayList<String> movimenti = new ArrayList<>();
     LocalDate dataAttuale = LocalDate.now();

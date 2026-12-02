@@ -4,7 +4,7 @@ package tpsit.syncronized.contoCorrente.semaforo;
  * Classe di avvio del progetto <br>
  * @see <a href="/Giocanumeri/Readme.md">Readme.md</a> per la documentazione del progetto
  * @author TomRiddle901
- * @version 2.1.0
+ * @version 2.1.1
  */
 public class Main {
     static void main(){
