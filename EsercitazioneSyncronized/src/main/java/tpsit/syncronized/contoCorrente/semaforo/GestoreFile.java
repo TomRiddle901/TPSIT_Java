@@ -9,7 +9,7 @@ import java.io.IOException;
  * Classe per salvare i movimenti effettuati dai correntisti
  * @see #salvaMovimenti(ContoCorrente) salvaMovimenti() per vedere come si salvano i movimenti
  * @author TomRiddle901
- * @version 0.3.6
+ * @version 0.3.7
  */
 public class GestoreFile {
     private boolean semaforo;
