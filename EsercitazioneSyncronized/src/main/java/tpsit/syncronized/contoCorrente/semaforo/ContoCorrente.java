@@ -157,6 +157,17 @@ public class ContoCorrente {
      * @return String Elenco dei movimenti
      */
     public String getMovimenti(){
+        while (!semaforo){
+            try{
+                wait();
+            }catch (InterruptedException interruptedEx){
+                System.err.println("Errore: impossibile mettere in attesa i thread");
+                interruptedEx.printStackTrace();
+            }
+        }
+
+        semaforo = false;
+
         String movimentiEffettuati = "";
         for (int i = 0; i < movimenti.size(); i++){
             movimentiEffettuati += movimenti.get(i) + "\n";
@@ -167,5 +178,8 @@ public class ContoCorrente {
         }else{
             return movimentiEffettuati;
         }
+
+        semaforo = true;
+        notifyAll();
     }
 }
