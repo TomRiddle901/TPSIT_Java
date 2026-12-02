@@ -12,11 +12,14 @@ import java.io.IOException;
  * @version 0.3.6
  */
 public class GestoreFile {
+    private boolean semaforo;
 
     /**
      * Costruttore della classe per salvare i movimenti
      */
-    public GestoreFile(){}
+    public GestoreFile(){
+        this.semaforo = true;
+    }
 
     /**
      * Salva i movimenti su un file <br>
@@ -24,7 +27,18 @@ public class GestoreFile {
      * @param contoCorrente Puntatore alla classe ContoCorrente data dal Correntista
      * @see Correntista Correntista per info sul correntista
      */
-    public synchronized void salvaMovimenti(ContoCorrente contoCorrente){
+    public void salvaMovimenti(ContoCorrente contoCorrente){
+        while (!semaforo){
+            try{
+                wait();
+            }catch (InterruptedException interruptedEx){
+                System.err.println("Errore: impossibile mettere in attesa i thread");
+                interruptedEx.printStackTrace();
+            }
+        }
+
+        semaforo = false;
+
         BufferedWriter bufferedWriter;
         String nomeFile = "Operazioni per il conto " + contoCorrente.getNumeroConto() + ".txt";
 
@@ -39,5 +53,8 @@ public class GestoreFile {
             System.err.println("Errore di comunicazione della RAM con il disco");
             ioException.printStackTrace();
         }
+
+        semaforo = true;
+        notifyAll();
     }
 }
