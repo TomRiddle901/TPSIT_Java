@@ -73,6 +73,17 @@ public class ContoCorrente {
      * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
     public void preleva(double importo, String nomeCorrentista){
+        while (!semaforo){
+            try{
+                wait();
+            }catch (InterruptedException interruptedEx){
+                System.err.println("Errore: impossibile arrestare gli altri thread");
+                interruptedEx.printStackTrace();
+            }
+        }
+
+        semaforo = false;
+
         if (saldo <= 0 || importo < 0){
             System.out.println("Impossibile prelevare.");
             System.out.println("Il tuo saldo attuale è: €" + saldo);
@@ -83,6 +94,9 @@ public class ContoCorrente {
             System.out.println("Importo prelevato: €" + importo);
             System.out.println("Saldo attuale: €" + saldo);
         }
+
+        semaforo = true;
+        notifyAll();
     }
 
     /**
