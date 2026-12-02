@@ -174,12 +174,15 @@ public class ContoCorrente {
         }
 
         if (movimentiEffettuati.isEmpty()){
+            semaforo = true;
+            notifyAll();
+
             return "Nessun movimento effettuato o errore nella lettura dell'ArrayList";
         }else{
+            semaforo = true;
+            notifyAll();
+
             return movimentiEffettuati;
         }
-
-        semaforo = true;
-        notifyAll();
     }
 }
