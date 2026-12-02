@@ -4,7 +4,7 @@ package tpsit.syncronized.contoCorrente.semaforoSynchronized;
  * Classe di avvio del progetto <br>
  * @see <a href="/EsercitazioneSyncronized/Readme.md">Readme.md</a> per la documentazione del progetto
  * @author TomRiddle901
- * @version 2.1.2
+ * @version 2.1.3
  */
 public class Main {
     static void main(){
