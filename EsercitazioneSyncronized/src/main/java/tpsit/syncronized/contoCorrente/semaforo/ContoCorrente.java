@@ -104,7 +104,18 @@ public class ContoCorrente {
      * @param importo Importo da versare
      * @param nomeCorrentista Nome del correntista che effettua l'operazione
      */
-    public void deposita(double importo, String nomeCorrentista) {
+    public void deposita(double importo, String nomeCorrentista){
+        while (!semaforo){
+            try{
+                wait();
+            }catch (InterruptedException interruptedEx){
+                System.err.println("Errore: impossibile mettere in attesa i thread");
+                interruptedEx.printStackTrace();
+            }
+        }
+
+        semaforo = false;
+
         if (importo < 0){
             System.err.println("Importo inserito non corretto.");
             System.out.println("L'importo deve essere >0");
@@ -115,6 +126,9 @@ public class ContoCorrente {
             System.out.println("Importo depositato: €" + importo);
             System.out.println("Saldo attuale: €" + saldo);
         }
+
+        semaforo = true;
+        notifyAll();
     }
 
     /**
