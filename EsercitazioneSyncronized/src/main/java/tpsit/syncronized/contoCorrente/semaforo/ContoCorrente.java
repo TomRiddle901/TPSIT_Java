@@ -77,7 +77,7 @@ public class ContoCorrente {
             try{
                 wait();
             }catch (InterruptedException interruptedEx){
-                System.err.println("Errore: impossibile arrestare gli altri thread");
+                System.err.println("Errore: impossibile mettere in attesa i thread");
                 interruptedEx.printStackTrace();
             }
         }
@@ -135,7 +135,21 @@ public class ContoCorrente {
      * Controlla il saldo corrente
      */
     public void controllaSaldo(){
+        while (!semaforo){
+            try{
+                wait();
+            }catch (InterruptedException interruptedEx){
+                System.err.println("Errore: impossibile mettere in attesa i thread");
+                interruptedEx.printStackTrace();
+            }
+        }
+
+        semaforo = false;
+
         System.out.println("Saldo attuale: €" + saldo);
+
+        semaforo = true;
+        notifyAll();
     }
 
     /**
