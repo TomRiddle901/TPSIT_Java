@@ -7,7 +7,7 @@
       <Entity type="Class">
         <Name>Main</Name>
         <Access>Public</Access>
-        <Location left="57" top="219" />
+        <Location left="492" top="10" />
         <Size width="163" height="94" />
         <Collapsed>False</Collapsed>
         <Member type="Method">public static void main()</Member>
@@ -16,7 +16,7 @@
       <Entity type="Class">
         <Name>ContoCorrente</Name>
         <Access>Public</Access>
-        <Location left="459" top="115" />
+        <Location left="10" top="313" />
         <Size width="352" height="298" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private int numeroConto</Member>
@@ -34,11 +34,63 @@
         <Member type="Method">public String getMovimenti()</Member>
         <Modifier>None</Modifier>
       </Entity>
+      <Entity type="Class">
+        <Name>Correntista</Name>
+        <Access>Public</Access>
+        <Location left="428" top="313" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private String nome</Member>
+        <Member type="Field">private String cognome</Member>
+        <Member type="Field">private ContoCorrente contoCorrente</Member>
+        <Member type="Field">private GestoreFile gestoreFile</Member>
+        <Member type="Constructor">public Correntista(String nome, String cognome, ContoCorrente contoCorrente, GestoreFile gestoreFile)</Member>
+        <Member type="Method">public void run()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Runnable</Name>
+        <Access>Public</Access>
+        <Location left="428" top="608" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Constructor">public Runnable()</Member>
+        <Member type="Method">public void run()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Thread</Name>
+        <Access>Public</Access>
+        <Location left="832" top="10" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Constructor">public Thread()</Member>
+        <Member type="Method">public void start()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
     </Entities>
     <Relationships>
       <Relationship type="Dependency" first="0" second="1">
         <Label>
         </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="False">
+          <X>173</X>
+          <Y>260</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Dependency" first="0" second="2">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Generalization" first="2" second="3">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Generalization" first="0" second="4">
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
       </Relationship>
