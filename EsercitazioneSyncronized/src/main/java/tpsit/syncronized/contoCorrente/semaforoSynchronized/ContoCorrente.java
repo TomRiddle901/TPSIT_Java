@@ -19,8 +19,8 @@ public class ContoCorrente {
     private double saldo;
     private boolean semaforo; // true se la risorsa condivisa è libera, false se è occupata
     private String[] operazioni = {"preleva", "deposita", "controlla"};
-    ArrayList<String> movimenti = new ArrayList<>();
-    LocalDate dataAttuale = LocalDate.now();
+    private ArrayList<String> movimenti = new ArrayList<>();
+    private LocalDate dataAttuale = LocalDate.now();
 
     /**
      * Costruttore del ContoCorrente condiviso

@@ -175,7 +175,7 @@
       <Entity type="Class">
         <Name>Correntista</Name>
         <Access>Public</Access>
-        <Location left="10" top="321" />
+        <Location left="35" top="321" />
         <Size width="588" height="179" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private String nome</Member>
@@ -184,6 +184,46 @@
         <Member type="Field">private GestoreFile gestoreFile</Member>
         <Member type="Constructor">public Correntista(String nome, String cognome, ContoCorrente contoCorrente, GestoreFile gestoreFile)</Member>
         <Member type="Method">public void run()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Runanble</Name>
+        <Access>Public</Access>
+        <Location left="246" top="587" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Constructor">public Runanble()</Member>
+        <Member type="Method">public void run()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>ContoCorrente</Name>
+        <Access>Public</Access>
+        <Location left="717" top="303" />
+        <Size width="301" height="281" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private int numeroConto</Member>
+        <Member type="Field">private double saldo</Member>
+        <Member type="Field">private boolean semaforo</Member>
+        <Member type="Field">private ArrayList&lt;String&gt; movimenti</Member>
+        <Member type="Field">private LocalDate dataAttuale</Member>
+        <Member type="Constructor">public ContoCorrente(double saldo, int numeroConto)</Member>
+        <Member type="Method">public int getNumeroConto()</Member>
+        <Member type="Method">public void operazioneRandom()</Member>
+        <Member type="Method">public void preleva()</Member>
+        <Member type="Method">public void deposita()</Member>
+        <Member type="Method">public void controllaSaldo()</Member>
+        <Member type="Method">public String getMovimenti()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>GestoreFile</Name>
+        <Access>Public</Access>
+        <Location left="581" top="615" />
+        <Size width="163" height="111" />
+        <Collapsed>False</Collapsed>
+        <Member type="Constructor">public GestoreFile()</Member>
+        <Member type="Method">public void salvaMovimenti()</Member>
         <Modifier>None</Modifier>
       </Entity>
     </Entities>
@@ -197,6 +237,62 @@
         </Label>
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Generalization" first="2" second="3">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>328</X>
+          <Y>528</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>328</X>
+          <Y>562</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Dependency" first="0" second="4">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="2" second="4">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Dependency" first="0" second="5">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>642</X>
+          <Y>138</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Association" first="5" second="4">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="5" second="2">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="False">
+          <X>506</X>
+          <Y>525</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
       </Relationship>
     </Relationships>
   </ProjectItem>
