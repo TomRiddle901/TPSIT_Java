@@ -13,7 +13,35 @@
         <Member type="Method">public static void main()</Member>
         <Modifier>None</Modifier>
       </Entity>
+      <Entity type="Class">
+        <Name>ContoCorrente</Name>
+        <Access>Public</Access>
+        <Location left="459" top="115" />
+        <Size width="352" height="298" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private int numeroConto</Member>
+        <Member type="Field">private double saldo</Member>
+        <Member type="Field">private boolean semaforo</Member>
+        <Member type="Field">private String[] operazioni</Member>
+        <Member type="Field">private ArrayList&lt;String&gt; movimenti</Member>
+        <Member type="Field">private LocalDate dataAttuale</Member>
+        <Member type="Constructor">public ContoCorrente(double Saldo, int numeroConto)</Member>
+        <Member type="Method">public int getNumeroConto()</Member>
+        <Member type="Method">public void operazioneRandom(String nomeCorrentista)</Member>
+        <Member type="Method">public void preleva(double importo, String nomeCorrentista)</Member>
+        <Member type="Method">public void deposita(double importo, String nomeCorrentista)</Member>
+        <Member type="Method">public void controllaSaldo()</Member>
+        <Member type="Method">public String getMovimenti()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
     </Entities>
-    <Relationships />
+    <Relationships>
+      <Relationship type="Dependency" first="0" second="1">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+    </Relationships>
   </ProjectItem>
 </Project>
