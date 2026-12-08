@@ -18,8 +18,8 @@ public class ContoCorrente {
     private int numeroConto;
     private double saldo;
     private String[] operazioni = {"preleva", "deposita", "controlla"};
-    ArrayList<String> movimenti = new ArrayList<>();
-    LocalDate dataAttuale = LocalDate.now();
+    private ArrayList<String> movimenti = new ArrayList<>();
+    private LocalDate dataAttuale = LocalDate.now();
 
     /**
      * Costruttore del ContoCorrente condiviso
